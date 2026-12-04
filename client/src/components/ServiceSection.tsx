@@ -29,7 +29,7 @@ export function ServiceSection() {
     const found: Errors = {
       name: check.name(name),
       phone: check.mobile(phone),
-      customerId: check.customerId(customerId),
+      customerId: check.customerId(customerId, { required: false }),
       address: check.address(address),
       complaint: check.message(complaint, { min: 10, max: 300, what: "the problem" }),
     };
@@ -41,7 +41,7 @@ export function ServiceSection() {
       return;
     }
 
-    const message = `New service request from website:\nName: ${name.trim()}\nMobile: ${formatMobile(phone)}\nCustomer ID: ${customerId.trim()}\nAddress: ${address.trim()}\nComplaint: ${complaint.trim()}`;
+    const message = `New service request from website:\nName: ${name.trim()}\nMobile: ${formatMobile(phone)}${customerId.trim() ? `\nCustomer ID: ${customerId.trim()}` : ""}\nAddress: ${address.trim()}\nComplaint: ${complaint.trim()}`;
     window.open(waLink(contact, message), "_blank", "noopener");
     setSent(true);
     setErrors({});
@@ -103,7 +103,9 @@ export function ServiceSection() {
             {err("phone")}
           </div>
           <div className="field">
-            <label htmlFor="svc-customerId">Customer ID</label>
+            <label htmlFor="svc-customerId">
+              Customer ID <span className="field-optional">(optional)</span>
+            </label>
             <input
               id="svc-customerId"
               className="input"

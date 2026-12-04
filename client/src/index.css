@@ -138,7 +138,9 @@ a:hover {
   --btn-edge-w: 3px;
   --btn-edge: var(--color-accent-900);
   --btn-drop: color-mix(in srgb, var(--color-accent-900) 22%, transparent);
+  --btn-highlight: inset 0 0 0 transparent;
   box-shadow:
+    var(--btn-highlight),
     0 var(--btn-edge-w) 0 var(--btn-edge),
     0 calc(var(--btn-edge-w) + 4px) 14px var(--btn-drop);
   transition:
@@ -156,6 +158,7 @@ a:hover {
   .btn:hover {
     transform: translateY(-1px);
     box-shadow:
+      var(--btn-highlight),
       0 calc(var(--btn-edge-w) + 1px) 0 var(--btn-edge),
       0 calc(var(--btn-edge-w) + 8px) 20px var(--btn-drop);
   }
@@ -163,7 +166,7 @@ a:hover {
 /* pressed: the key goes down onto its edge */
 .btn:active {
   transform: translateY(var(--btn-edge-w));
-  box-shadow: 0 0 0 var(--btn-edge), 0 1px 3px var(--btn-drop);
+  box-shadow: var(--btn-highlight), 0 0 0 var(--btn-edge), 0 1px 3px var(--btn-drop);
   transition-duration: 0.06s;
 }
 .btn:focus-visible {
@@ -190,7 +193,15 @@ a:hover {
   background: var(--color-accent-800);
   color: #ffffff;
   border-color: transparent;
-  --btn-edge: var(--color-accent-900);
+  /* the face is already dark, so its edge must be near-black navy to show at rest */
+  --btn-edge: #00132a;
+  --btn-edge-w: 4px;
+  --btn-drop: color-mix(in srgb, var(--color-accent-900) 32%, transparent);
+  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.btn-primary.btn-sm,
+.btn-accent-2.btn-sm {
+  --btn-edge-w: 3px;
 }
 .btn-primary:hover,
 .btn-accent-2:hover {
@@ -343,6 +354,11 @@ a:hover {
   font-size: 12px;
   margin-bottom: 5px;
   color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.field-optional {
+  margin-left: 3px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
 }
 .input {
   width: 100%;
@@ -1017,7 +1033,8 @@ textarea.input {
   outline-offset: 2px;
 }
 .bar-btn-primary {
-  --btn-edge: var(--color-accent-900);
+  --btn-edge: #00132a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 0 var(--btn-edge);
   border-color: var(--color-accent-800);
   background: var(--color-accent-800);
   color: #ffffff;
