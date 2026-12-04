@@ -133,81 +133,108 @@ a:hover {
   border: 1.5px solid transparent;
   padding: 11px 22px;
   border-radius: 999px;
+  /* Every button is a raised key: a solid darker edge underneath plus a soft shadow. The edge is the
+     cue people read as "press me"; it sinks on press, so the tap itself is felt. Variants set the colours. */
+  --btn-edge-w: 3px;
+  --btn-edge: var(--color-accent-900);
+  --btn-drop: color-mix(in srgb, var(--color-accent-900) 22%, transparent);
+  box-shadow:
+    0 var(--btn-edge-w) 0 var(--btn-edge),
+    0 calc(var(--btn-edge-w) + 4px) 14px var(--btn-drop);
   transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    background-color 0.18s ease,
-    border-color 0.18s ease;
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 .btn:hover {
   text-decoration: none;
-  transform: translateY(-2px);
 }
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 calc(var(--btn-edge-w) + 1px) 0 var(--btn-edge),
+      0 calc(var(--btn-edge-w) + 8px) 20px var(--btn-drop);
+  }
+}
+/* pressed: the key goes down onto its edge */
 .btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(var(--btn-edge-w));
+  box-shadow: 0 0 0 var(--btn-edge), 0 1px 3px var(--btn-drop);
+  transition-duration: 0.06s;
+}
+.btn:focus-visible {
+  outline: 3px solid var(--color-accent-400);
+  outline-offset: 3px;
 }
 .btn svg {
   display: block;
   flex: none;
 }
-/* Brand colour is one solid dark blue (#023d75) everywhere: no light-to-dark fades. */
-.btn-primary {
+/* a trailing arrow says "this takes you somewhere", and steps forward on hover */
+.btn-arrow {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* Solid dark blue: the main action. Brand colour is one solid dark blue (#023d75), no fades. */
+.btn-primary,
+.btn-accent-2 {
   background: var(--color-accent-800);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-accent-800) 35%, transparent);
+  --btn-edge: var(--color-accent-900);
 }
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-accent-2:hover {
   color: #ffffff;
-  background: var(--color-accent-900);
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--color-accent-800) 45%, transparent);
+  background: var(--color-accent-700);
 }
+/* White with a dark blue outline and edge: second actions such as Call or Share. */
 .btn-secondary {
   background: var(--color-surface);
   color: var(--color-accent-800);
-  border-color: var(--color-accent-300);
-  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--color-accent-800);
+  --btn-edge: var(--color-accent-800);
+  --btn-drop: color-mix(in srgb, var(--color-accent-900) 14%, transparent);
 }
 .btn-secondary:hover {
   color: var(--color-accent-900);
   background: var(--color-accent-100);
-  border-color: var(--color-accent-500);
-  box-shadow: var(--shadow-md);
 }
-.btn-accent-2 {
-  background: var(--color-accent-800);
-  color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 8px 22px rgba(0, 0, 0, 0.22);
-}
-.btn-accent-2:hover {
-  color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 12px 28px rgba(0, 0, 0, 0.28);
-}
+/* On the dark blue sections: a white key with a pale blue edge. */
 .btn-light {
   background: #ffffff;
   color: var(--color-accent-800);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  border-color: transparent;
+  --btn-edge: var(--color-accent-300);
+  --btn-drop: rgba(0, 0, 0, 0.28);
 }
 .btn-light:hover {
   color: var(--color-accent-900);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  background: var(--color-accent-100);
 }
+/* On the dark blue sections, second action: a white outline with a white edge. */
 .btn-ghost-light {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(4px);
+  border: 2px solid #ffffff;
+  --btn-edge: rgba(255, 255, 255, 0.85);
+  --btn-drop: rgba(0, 0, 0, 0.25);
 }
 .btn-ghost-light:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.22);
-  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
 }
 .btn-sm {
+  --btn-edge-w: 2px;
   font-size: 13px;
   padding: 7px 16px;
   gap: 6px;
@@ -221,8 +248,14 @@ a:hover {
   height: 38px;
   padding: 0;
 }
-.btn-icon:hover {
+/* round icon-only control (popup close): flat, the edge would read as a second ring */
+.btn-icon,
+.btn-icon:hover,
+.btn-icon:active {
+  box-shadow: none;
   transform: none;
+}
+.btn-icon:hover {
   background: var(--color-accent-100);
 }
 .btn-block {
@@ -230,26 +263,64 @@ a:hover {
   margin-top: var(--space-2);
 }
 
-/* small pill for in-card actions such as Share */
+/* small in-card action such as Share: the same raised key as .btn, in its outlined form, so it never
+   looks like the flat pale tags ("Most popular") that only label things */
 .chip-link {
+  --btn-edge-w: 2px;
+  --btn-edge: var(--color-accent-800);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 5px 14px;
+  min-height: 36px;
+  padding: 6px 16px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
   font-weight: 700;
+  letter-spacing: 0.03em;
   color: var(--color-accent-800);
-  background: var(--color-accent-100);
-  border: 1px solid var(--color-accent-200);
+  background: var(--color-surface);
+  border: 2px solid var(--color-accent-800);
+  box-shadow:
+    0 var(--btn-edge-w) 0 var(--btn-edge),
+    0 5px 10px color-mix(in srgb, var(--color-accent-900) 12%, transparent);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 0.18s ease,
-    border-color 0.18s ease;
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease;
 }
-.chip-link:hover {
-  background: var(--color-accent-200);
-  border-color: var(--color-accent-400);
+@media (hover: hover) {
+  .chip-link:hover {
+    background: var(--color-accent-100);
+    transform: translateY(-1px);
+    box-shadow:
+      0 calc(var(--btn-edge-w) + 1px) 0 var(--btn-edge),
+      0 8px 16px color-mix(in srgb, var(--color-accent-900) 16%, transparent);
+  }
+}
+.chip-link:active {
+  transform: translateY(var(--btn-edge-w));
+  box-shadow: 0 0 0 var(--btn-edge);
+  transition-duration: 0.06s;
+}
+.chip-link:focus-visible {
+  outline: 3px solid var(--color-accent-400);
+  outline-offset: 3px;
+}
+
+/* "Not sure which one?" + a real button, under each product section */
+.consult-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 /* bold text link (no underline) */
@@ -888,140 +959,72 @@ textarea.input {
   max-width: 100vw;
 }
 
-/* — blink on clickable text (only the label, never the button box) —
-   each cycle: a bright glint sweeps across the letters while the text lights up
-   with a soft glow, then everything settles back to normal before the next blink */
-@keyframes ypl-shine {
-  0% {
-    background-position: 150% 0;
-  }
-  45%,
-  100% {
-    background-position: -50% 0;
-  }
-}
-@keyframes ypl-glow {
-  0%,
-  45%,
-  100% {
-    filter: drop-shadow(0 0 0 transparent);
-  }
-  18% {
-    filter: drop-shadow(0 0 6px var(--ypl-glow-color));
-  }
-}
-.ypl-shine {
-  /* light backgrounds: blue → teal glint with a blue glow */
-  --ypl-shine-color: var(--color-accent-400);
-  --ypl-shine-core: var(--color-accent-2-500);
-  --ypl-glow-color: color-mix(in srgb, var(--color-accent-400) 70%, transparent);
-  background-image: linear-gradient(
-    110deg,
-    currentColor 40%,
-    var(--ypl-shine-color) 46%,
-    var(--ypl-shine-core) 50%,
-    var(--ypl-shine-color) 54%,
-    currentColor 60%
-  );
-  background-size: 300% 100%;
-  background-position: 150% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation:
-    ypl-shine 2.8s ease-in-out infinite,
-    ypl-glow 2.8s ease-in-out infinite;
-  animation-delay: var(--ypl-shine-delay, 0s);
-  transition: filter 0.2s ease;
-}
-/* hovering a link holds the glow on, so it reads clearly as clickable */
-a:hover .ypl-shine,
-a:focus-visible .ypl-shine {
-  animation: none;
-  filter: drop-shadow(0 0 7px var(--ypl-glow-color));
-}
-/* dark/blue backgrounds: mint → white glint with a mint glow */
-.btn-primary .ypl-shine,
-.btn-accent-2 .ypl-shine,
-.btn-ghost-light .ypl-shine,
-.ypl-footer .ypl-shine {
-  --ypl-shine-color: var(--color-accent-2-300);
-  --ypl-shine-core: #ffffff;
-  --ypl-glow-color: color-mix(in srgb, var(--color-accent-2-300) 85%, transparent);
-}
-/* links in a row blink one after another, like a wave running across */
-.nav a:nth-child(2) .ypl-shine,
-.footer-links a:nth-child(2) .ypl-shine {
-  --ypl-shine-delay: 0.18s;
-}
-.nav a:nth-child(3) .ypl-shine,
-.footer-links a:nth-child(3) .ypl-shine {
-  --ypl-shine-delay: 0.36s;
-}
-.nav a:nth-child(4) .ypl-shine,
-.footer-links a:nth-child(4) .ypl-shine {
-  --ypl-shine-delay: 0.54s;
-}
-.nav a:nth-child(5) .ypl-shine,
-.footer-links a:nth-child(5) .ypl-shine {
-  --ypl-shine-delay: 0.72s;
-}
-.nav a:nth-child(6) .ypl-shine,
-.footer-links a:nth-child(6) .ypl-shine {
-  --ypl-shine-delay: 0.9s;
-}
-/* — shine sweep across the whole button (not just its text) — */
-@keyframes ypl-btn-shine {
-  0% {
-    transform: translateX(-130%) skewX(-20deg);
-  }
-  55%,
-  100% {
-    transform: translateX(230%) skewX(-20deg);
-  }
-}
-.btn:not(.btn-icon),
-.chip-link,
-.bar-btn {
-  --ypl-btn-shine: rgba(255, 255, 255, 0.5);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-/* light buttons need a tinted band so the sweep shows on white */
-.btn-secondary,
-.btn-light,
-.chip-link,
-.bar-btn {
-  --ypl-btn-shine: color-mix(in srgb, var(--color-accent-400) 40%, transparent);
-}
-.btn:not(.btn-icon)::after,
-.chip-link::after,
-.bar-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
+/* — phone action bar: three raised keys in the same language as .btn — */
+.mobile-bar {
+  position: fixed;
   left: 0;
-  width: 45%;
-  background: linear-gradient(90deg, transparent, var(--ypl-btn-shine), transparent);
-  transform: translateX(-130%) skewX(-20deg);
-  animation: ypl-btn-shine 3s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 1;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  box-shadow: 0 -4px 16px color-mix(in srgb, var(--color-accent-900) 10%, transparent);
 }
-@media (prefers-reduced-motion: reduce) {
-  .btn::after,
-  .chip-link::after,
-  .bar-btn::after {
-    animation: none;
+/* phone only (this rule is unlayered, so it must hide itself rather than rely on the dsk:hidden utility) */
+@media (min-width: 900px) {
+  .mobile-bar {
     display: none;
   }
-  .ypl-shine {
-    animation: none;
-    filter: none;
-    -webkit-text-fill-color: currentColor;
-  }
+}
+.bar-btn {
+  --btn-edge: var(--color-accent-800);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 54px;
+  border-radius: 14px;
+  border: 2px solid var(--color-accent-800);
+  background: var(--color-surface);
+  color: var(--color-accent-800);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--btn-edge);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease,
+    background-color 0.16s ease;
+}
+.bar-btn:hover {
+  text-decoration: none;
+  background: var(--color-accent-100);
+}
+.bar-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--btn-edge);
+}
+.bar-btn:focus-visible {
+  outline: 3px solid var(--color-accent-400);
+  outline-offset: 2px;
+}
+.bar-btn-primary {
+  --btn-edge: var(--color-accent-900);
+  border-color: var(--color-accent-800);
+  background: var(--color-accent-800);
+  color: #ffffff;
+}
+.bar-btn-primary:hover {
+  background: var(--color-accent-700);
+  color: #ffffff;
 }
 
 /* — hero brand marquee: every brand we service, in one continuous scrolling row — */

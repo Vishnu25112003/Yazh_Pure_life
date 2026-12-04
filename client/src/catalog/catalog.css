@@ -172,7 +172,7 @@ html:has(.cat-page) { scroll-padding-top: 0; }
 .cat-board-qr figcaption { display: grid; gap: 2px; line-height: 1.15; }
 .cat-board-qr strong { font-size: 22px; font-weight: 700; }
 .cat-board-qr span { font-size: 16px; font-weight: 600; color: #dbe6f5; }
-.cat-action:active, .cat-btn:active, .cat-nav-btn:active { transform: scale(0.97); }
+.cat-action:active, .cat-nav-btn:active { transform: scale(0.97); }
 
 /* ---- shared rows (links, documents) ---- */
 .cat-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -277,7 +277,6 @@ html:has(.cat-page) { scroll-padding-top: 0; }
   gap: 8px;
   min-height: 46px;
   padding: 0 18px;
-  border: 0;
   border-radius: 999px;
   background: var(--cat-primary);
   color: #fff;
@@ -285,12 +284,20 @@ html:has(.cat-page) { scroll-padding-top: 0; }
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  /* raised key, as on the main site: a darker edge underneath that sinks when pressed */
+  --cat-edge: color-mix(in srgb, var(--cat-primary) 62%, #000);
+  border: 2px solid transparent;
+  box-shadow: 0 3px 0 var(--cat-edge), 0 7px 14px color-mix(in srgb, var(--cat-primary) 22%, transparent);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
 }
-.cat-btn:hover { background: color-mix(in srgb, var(--cat-primary) 84%, #000); }
-.cat-btn-quiet { background: #fff; color: var(--cat-primary); }
+.cat-btn:hover { background: color-mix(in srgb, var(--cat-primary) 84%, #fff); }
+.cat-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--cat-edge); transition-duration: 0.06s; }
+.cat-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--cat-primary) 55%, #fff); outline-offset: 3px; }
+/* second action (Share): white with an outline and edge in the primary colour */
+.cat-btn-quiet { background: #fff; color: var(--cat-primary); border-color: var(--cat-primary); --cat-edge: var(--cat-primary); }
 .cat-btn-quiet:hover { background: var(--cat-tone-2); }
-.cat-panel .cat-btn-quiet { background: var(--cat-tone-2); }
+.cat-panel .cat-btn-quiet { background: #fff; }
 .cat-btn-wide { width: 100%; }
 .cat-icon-btn {
   width: 44px;

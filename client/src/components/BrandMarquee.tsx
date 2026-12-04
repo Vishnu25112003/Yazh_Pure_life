@@ -1,5 +1,5 @@
 import { useSite } from "../site";
-import { ServiceIcon, WrenchIcon } from "./icons";
+import { ServiceIcon, WrenchIcon, ChevronRightIcon } from "./icons";
 
 // Repeat a short list until one half of the loop is long enough to fill a wide row without a gap.
 const MIN_HALF = 12;
@@ -49,8 +49,8 @@ export function BrandMarquee() {
 
       <a className="btn btn-light" href="#service">
         <ServiceIcon size={24} />
-        <span className="ypl-shine">Book a service for any brand</span>
-        <span aria-hidden="true">→</span>
+        Book a service for any brand
+        <ChevronRightIcon size={18} className="btn-arrow" />
       </a>
     </div>
   );

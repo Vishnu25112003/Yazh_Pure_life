@@ -1,3 +1,4 @@
+import { ChevronRightIcon } from "./icons";
 import { useSite } from "../site";
 import { ProductCarousel } from "./ProductCarousel";
 
@@ -17,9 +18,12 @@ export function CommercialSection() {
               {catalogs.commercial.label}
             </a>
           )}
-          <a href="#consultation" className="text-link text-[14px]">
-            <span className="ypl-shine">Not sure which one? Get a free consultation →</span>
-          </a>
+          <p className="consult-cta">
+            Not sure which one?
+            <a href="#consultation" className="btn btn-secondary">
+              Get a free consultation <ChevronRightIcon size={16} className="btn-arrow" />
+            </a>
+          </p>
         </div>
       </div>
     </ProductCarousel>

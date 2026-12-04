@@ -103,7 +103,7 @@ export function Footer() {
   const { contact: CONTACT } = useSite();
   return (
     <footer
-      className="ypl-footer text-white pb-20 dsk:pb-0"
+      className="ypl-footer text-white pb-[calc(96px+env(safe-area-inset-bottom))] dsk:pb-0"
       style={{ background: "var(--color-accent-800)" }}
     >
       <div className="max-w-[640px] dsk:max-w-[1240px] mx-auto py-[var(--space-6)] px-[var(--space-4)] grid gap-[var(--space-4)]">
@@ -124,10 +124,10 @@ export function Footer() {
 
         <div className="flex gap-[var(--space-4)] flex-wrap text-[13px]">
           <a href={telLink(CONTACT)} className="flex items-center gap-1.5">
-            <PhoneIcon /> <span className="ypl-shine">{CONTACT.phoneDisplay}</span>
+            <PhoneIcon /> {CONTACT.phoneDisplay}
           </a>
           <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-1.5">
-            <MailIcon /> <span className="ypl-shine">{CONTACT.email}</span>
+            <MailIcon /> {CONTACT.email}
           </a>
           <span className="flex items-center gap-1.5 opacity-80">
             <ClockOutlineIcon /> {CONTACT.hours}
@@ -136,10 +136,10 @@ export function Footer() {
 
         <div className="footer-bottom">
           <nav className="footer-links" aria-label="Footer">
-            <a href="#top"><span className="ypl-shine">Home</span></a>
-            <a href="#commercial"><span className="ypl-shine">Commercial</span></a>
-            <a href="#dispenser"><span className="ypl-shine">Dispenser</span></a>
-            <a href="#gallery"><span className="ypl-shine">Gallery</span></a>
+            <a href="#top">Home</a>
+            <a href="#commercial">Commercial</a>
+            <a href="#dispenser">Dispenser</a>
+            <a href="#gallery">Gallery</a>
           </nav>
           <div className="footer-copy">© 2026 Yazh Pure Life. All rights reserved.</div>
         </div>
