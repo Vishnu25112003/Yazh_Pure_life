@@ -86,7 +86,7 @@ export function Header() {
                 href={link.href}
                 aria-current={link.href === activeHref ? "page" : undefined}
               >
-                <span className="ypl-shine">{link.label}</span>
+                {link.label}
               </a>
             ))}
             <span className="ml-auto flex gap-[var(--space-2)]">
@@ -139,7 +139,7 @@ export function Header() {
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
               >
-                <span className="ypl-shine">{link.label}</span>
+                {link.label}
               </a>
             ))}
           </nav>
