@@ -336,6 +336,7 @@ function CatalogProduct({
         </div>
         {pv && (
           <p className="cat-price">
+            {p.priceFrom && <span className="cat-price-from">Starting from</span>}
             <span className="cat-price-now">
               {pv.isMrpOnly ? <span className="cat-price-label">MRP </span> : pv.was && <span className="cat-sr">Offer price </span>}
               {formatINR(pv.now)}

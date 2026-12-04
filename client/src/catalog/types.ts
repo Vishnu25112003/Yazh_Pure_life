@@ -53,6 +53,7 @@ export interface CatalogProductInput {
   isActive: boolean;
   mrp: number | null;
   price: number | null;
+  priceFrom: boolean;
   variants: ProductVariant[];
 }
 

@@ -44,6 +44,7 @@ export function ProductsPage({ category }: { category: Category }) {
         points: p.points,
         mrp: p.mrp,
         price: p.price,
+        priceFrom: p.priceFrom,
         isActive: !p.isActive,
       });
       setData(data.map((x) => (x.id === p.id ? updated : x)));
@@ -111,7 +112,7 @@ export function ProductsPage({ category }: { category: Category }) {
                     {!p.isActive && <span className="adm-badge">Hidden</span>}
                   </div>
                   <div className="adm-row-sub">{p.spec}</div>
-                  <AdminPrice mrp={p.mrp} price={p.price} />
+                  <AdminPrice mrp={p.mrp} price={p.price} from={p.priceFrom} />
                   {p.variants?.length > 0 && (
                     <div className="adm-row-colors" title={p.variants.map((v) => v.name).join(", ")}>
                       {p.variants.map((v) => (
@@ -169,11 +170,12 @@ export function ProductsPage({ category }: { category: Category }) {
 }
 
 // Price line in the list: "₹12,999  ₹18,500  29% off", or a quiet "No price" so missing ones stand out.
-function AdminPrice({ mrp, price }: { mrp: number | null; price: number | null }) {
+function AdminPrice({ mrp, price, from }: { mrp: number | null; price: number | null; from: boolean }) {
   const v = priceView(mrp, price);
   if (!v) return <div className="adm-row-price is-empty">No price set</div>;
   return (
     <div className="adm-row-price">
+      {from && <span className="adm-row-from">Starting from</span>}
       {v.isMrpOnly && <span>MRP </span>}
       <strong>{formatINR(v.now)}</strong>
       {v.was && <s>{formatINR(v.was)}</s>}

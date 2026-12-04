@@ -19,7 +19,7 @@ const slugify = (s: string) =>
 
 const FIRST_PHOTO: ProductVariant = { name: "", color: "#1f2937", imageUrl: "" };
 
-const EMPTY: ProductInput = { slug: "", label: "", spec: "", imageUrl: "", points: [], isActive: true, mrp: null, price: null, variants: [] };
+const EMPTY: ProductInput = { slug: "", label: "", spec: "", imageUrl: "", points: [], isActive: true, mrp: null, price: null, priceFrom: false, variants: [] };
 
 // Rupee inputs are typed as text so "12,999" or "₹ 12999" both work; anything else is reported, not guessed.
 const toRupees = (s: string): number | null | "bad" => {
@@ -51,7 +51,7 @@ export function ProductForm({ category }: { category: Category }) {
     if (!editing || !list.data) return;
     const p = list.data.find((x) => String(x.id) === id);
     if (p) {
-      setForm({ slug: p.slug, label: p.label, spec: p.spec, imageUrl: p.imageUrl, points: p.points, isActive: p.isActive, mrp: p.mrp, price: p.price, variants: p.variants ?? [] });
+      setForm({ slug: p.slug, label: p.label, spec: p.spec, imageUrl: p.imageUrl, points: p.points, isActive: p.isActive, mrp: p.mrp, price: p.price, priceFrom: p.priceFrom ?? false, variants: p.variants ?? [] });
       setPhotos(p.variants?.length ? p.variants : [{ ...FIRST_PHOTO, imageUrl: p.imageUrl }]);
       setMrpText(p.mrp ? String(p.mrp) : "");
       setPriceText(p.price ? String(p.price) : "");
@@ -215,7 +215,12 @@ export function ProductForm({ category }: { category: Category }) {
               </span>
             </Field>
           </div>
-          <PricePreview mrpText={mrpText} priceText={priceText} />
+          <PriceFromOption
+            checked={form.priceFrom}
+            onChange={(v) => set("priceFrom", v)}
+            hasPrice={toRupees(mrpText) !== null || toRupees(priceText) !== null}
+          />
+          <PricePreview mrpText={mrpText} priceText={priceText} from={form.priceFrom} />
         </div>
 
         <div className="adm-savebar">
@@ -231,8 +236,30 @@ export function ProductForm({ category }: { category: Category }) {
   );
 }
 
+// "Starting from" switch: for products whose price depends on the model, size or fitting chosen.
+function PriceFromOption({ checked, onChange, hasPrice }: { checked: boolean; onChange: (v: boolean) => void; hasPrice: boolean }) {
+  return (
+    <label className={`adm-option${checked ? " is-on" : ""}`}>
+      <span className="adm-option-text">
+        <span className="adm-option-title">Show “Starting from” before the price</span>
+        <span className="adm-option-hint">
+          {hasPrice
+            ? checked
+              ? "On: customers see “Starting from” above this price."
+              : "Off: customers see only the price."
+            : "Enter a price above; this only shows when the product has one."}
+        </span>
+      </span>
+      <span className="adm-switch adm-option-switch">
+        <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+        <span />
+      </span>
+    </label>
+  );
+}
+
 // Shows the price exactly as the website will, while typing.
-function PricePreview({ mrpText, priceText }: { mrpText: string; priceText: string }) {
+function PricePreview({ mrpText, priceText, from }: { mrpText: string; priceText: string; from: boolean }) {
   const m = toRupees(mrpText);
   const p = toRupees(priceText);
   if (m === "bad" || p === "bad") return null;
@@ -241,6 +268,7 @@ function PricePreview({ mrpText, priceText }: { mrpText: string; priceText: stri
   return (
     <div className="adm-pricepreview" aria-live="polite">
       <span className="adm-pricepreview-label">On the website</span>
+      {v && from && <span className="adm-pricepreview-from">Starting from</span>}
       {v ? (
         <div className="adm-pricepreview-row">
           {v.isMrpOnly && <span className="adm-pricepreview-mrp">MRP</span>}
