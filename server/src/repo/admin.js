@@ -10,6 +10,7 @@ const productOut = (r) => ({
   points: r.points ?? [],
   mrp: r.mrp ?? null,
   price: r.price ?? null,
+  priceFrom: r.price_from ?? false,
   variants: r.variants ?? [],
   sortOrder: r.sort_order,
   isActive: r.is_active,
@@ -87,10 +88,10 @@ export async function listProducts(category) {
 export async function createProduct(d) {
   try {
     const { rows } = await query(
-      `INSERT INTO products (slug, category, label, spec, image_url, points, is_active, mrp, price, variants, sort_order)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb, COALESCE((SELECT MAX(sort_order) + 1 FROM products WHERE category = $2), 0))
+      `INSERT INTO products (slug, category, label, spec, image_url, points, is_active, mrp, price, variants, price_from, sort_order)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11, COALESCE((SELECT MAX(sort_order) + 1 FROM products WHERE category = $2), 0))
        RETURNING *`,
-      [d.slug, d.category, d.label, d.spec, d.imageUrl, d.points.length ? d.points : null, d.isActive, d.mrp ?? null, d.price ?? null, JSON.stringify(d.variants ?? [])]
+      [d.slug, d.category, d.label, d.spec, d.imageUrl, d.points.length ? d.points : null, d.isActive, d.mrp ?? null, d.price ?? null, JSON.stringify(d.variants ?? []), d.priceFrom ?? false]
     );
     return productOut(rows[0]);
   } catch (e) {
@@ -99,7 +100,7 @@ export async function createProduct(d) {
 }
 
 // Category is fixed after creation; the slug can change but it is the public share link.
-// Prices and colour variants are only written when the request includes them, so a client that doesn't know about
+// Prices, the "Starting from" switch and colour variants are only written when the request includes them, so a client that doesn't know about
 // prices (e.g. an older admin page) can never wipe them.
 export async function updateProduct(id, d) {
   try {
@@ -108,6 +109,7 @@ export async function updateProduct(id, d) {
          mrp   = CASE WHEN $8::boolean  THEN $9::integer  ELSE mrp   END,
          price = CASE WHEN $10::boolean THEN $11::integer ELSE price END,
          variants = CASE WHEN $12::boolean THEN $13::jsonb ELSE variants END,
+         price_from = CASE WHEN $14::boolean THEN $15::boolean ELSE price_from END,
          updated_at=now()
        WHERE id = $1 RETURNING *`,
       [
@@ -115,6 +117,7 @@ export async function updateProduct(id, d) {
         d.mrp !== undefined, d.mrp ?? null,
         d.price !== undefined, d.price ?? null,
         d.variants !== undefined, JSON.stringify(d.variants ?? []),
+        d.priceFrom !== undefined, d.priceFrom ?? false,
       ]
     );
     return rows[0] ? productOut(rows[0]) : null;

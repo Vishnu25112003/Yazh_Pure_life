@@ -1075,6 +1075,16 @@ textarea.adm-input {
 .adm-pricepreview-row s { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
 .adm-pricepreview-row.is-empty { color: color-mix(in srgb, var(--color-text) 60%, transparent); }
 .adm-pricepreview-mrp { font-size: 13px; font-weight: 600; }
+/* "Starting from" option row: tinted when on, the whole row is the tap target */
+.adm-option { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 4px 0 12px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--color-text) 5%, transparent); cursor: pointer; transition: background-color 0.15s; }
+.adm-option:hover { background: color-mix(in srgb, var(--color-text) 8%, transparent); }
+.adm-option.is-on { background: var(--color-accent-100); }
+.adm-option-text { display: grid; gap: 2px; min-width: 0; }
+.adm-option-title { font-weight: 600; }
+.adm-option-hint { font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+.adm-option-switch { min-height: 0; }
+.adm-pricepreview-from { font-size: 13px; font-weight: 600; color: var(--color-accent-800); }
+.adm-row-from { font-size: 12px; font-weight: 600; opacity: 0.75; }
 .adm-row-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 2px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .adm-row-price s { opacity: 0.6; }
 .adm-row-price.is-empty { font-size: 13px; opacity: 0.55; }

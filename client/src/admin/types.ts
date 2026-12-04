@@ -12,6 +12,8 @@ export interface Product {
   /** Whole rupees; null = not set. */
   mrp: number | null;
   price: number | null;
+  /** Show "Starting from" before the price on the website. */
+  priceFrom: boolean;
   /** Colour variants, each with its own photo; empty = single-colour product. */
   variants: ProductVariant[];
   sortOrder: number;
@@ -19,7 +21,7 @@ export interface Product {
   updatedAt: string;
 }
 
-export type ProductInput = Pick<Product, "slug" | "label" | "spec" | "imageUrl" | "points" | "isActive" | "mrp" | "price" | "variants">;
+export type ProductInput = Pick<Product, "slug" | "label" | "spec" | "imageUrl" | "points" | "isActive" | "mrp" | "price" | "priceFrom" | "variants">;
 
 export interface Branch {
   id: number;

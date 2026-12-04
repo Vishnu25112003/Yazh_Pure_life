@@ -95,6 +95,8 @@ const productFields = z.object({
   isActive,
   mrp: rupees("MRP"),
   price: rupees("Offer price"),
+  // Show "Starting from" before the price. Optional so older clients leave the stored value alone.
+  priceFrom: z.boolean().optional(),
   variants,
 });
 

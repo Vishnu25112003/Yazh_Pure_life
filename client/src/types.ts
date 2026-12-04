@@ -31,6 +31,8 @@ export interface Product {
   /** Whole rupees, only present when set in admin. */
   mrp?: number;
   price?: number;
+  /** Show "Starting from" before the price (only sent when on and a price is set). */
+  priceFrom?: boolean;
   /** Colour variants, only present when set in admin. The first colour shows first. */
   variants?: ProductVariant[];
 }

@@ -104,7 +104,7 @@ function ProductModal({
         <div>
           <h3 className="m-0">{product.label}</h3>
           <p className="m-0 mt-1 opacity-80">{product.spec}</p>
-          <PriceTag mrp={product.mrp} price={product.price} size="lg" className="mt-3" />
+          <PriceTag mrp={product.mrp} price={product.price} from={product.priceFrom} size="lg" className="mt-3" />
           <ColorSwatches
             variants={product.variants}
             value={color}
@@ -262,7 +262,7 @@ export function ProductCarousel({
                   {p.label}
                 </div>
                 <div className="text-xs text-center opacity-70 leading-tight">{p.spec}</div>
-                <PriceTag mrp={p.mrp} price={p.price} className="mt-1" />
+                <PriceTag mrp={p.mrp} price={p.price} from={p.priceFrom} className="mt-1" />
                 <ColorSwatches
                   variants={p.variants}
                   value={colorOf(p.id)}

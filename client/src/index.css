@@ -1187,6 +1187,8 @@ a:focus-visible .ypl-shine {
 }
 .ypl-price-now { font-family: var(--font-heading); font-weight: 700; color: var(--color-accent-900); letter-spacing: 0.01em; }
 .ypl-price-label { font-family: var(--font-body, inherit); font-size: 0.7em; font-weight: 600; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+.ypl-price-from { font-size: 12px; font-weight: 600; color: color-mix(in srgb, var(--color-text) 72%, transparent); }
+.ypl-price-lg .ypl-price-from { font-size: 13px; }
 .ypl-price-was { color: color-mix(in srgb, var(--color-text) 55%, transparent); text-decoration-thickness: 1.5px; }
 
 /* Card: a quiet tinted strip under the spec, centred */
