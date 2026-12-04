@@ -68,9 +68,9 @@ export const check = {
     if (/^(\d)\1{9}$/.test(d)) return "Enter a real mobile number.";
     return "";
   },
-  customerId(v: string) {
+  customerId(v: string, { required = true } = {}) {
     const t = v.trim();
-    if (!t) return "Enter your customer ID.";
+    if (!t) return required ? "Enter your customer ID." : "";
     if (t.length > 30) return "Customer ID must be 30 characters or fewer.";
     if (!/[0-9]/.test(t) && t.length < 3) return "Enter a valid customer ID.";
     return "";
